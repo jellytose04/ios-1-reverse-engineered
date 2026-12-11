@@ -1,3 +1,4 @@
+# WARNING, AI SLOP
 # iPhone OS 1.0 restore tools
 
 Tools that open Apple's iPhone OS 1.0 restore file (an `.ipsw`) and turn the
