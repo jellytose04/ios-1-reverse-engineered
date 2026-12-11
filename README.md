@@ -7,6 +7,27 @@ This repository holds the tools only. It has no firmware and no listings:
 use your own copy of the restore file (for a device you own) and run the
 steps below.
 
+## One command
+
+```sh
+python tools/ios1dump.py iPhone1,1_1.0_1A543a_Restore.ipsw --out ios1-out
+```
+
+It unzips the IPSW, unpacks the kernel cache, and writes the listings of the
+kernel, of the kexts in `__KLD` and `__PRELINK`, and of the restore ramdisk.
+The root file system stays closed until you pass its key:
+
+```sh
+python tools/ios1dump.py iPhone1,1_1.0_1A543a_Restore.ipsw --out ios1-out \
+  --key <36-byte-key-hex>
+```
+
+`--no-rootfs` stops after the ramdisk. `--seven-zip <path>` names the 7-Zip
+program when it is not on `PATH`. Intermediates stay in `<out>/work`.
+
+The program only reads your own file, on your own machine. There is no
+network access in it.
+
 ## What the restore file holds
 
 | item | what it is | how to open it |
@@ -70,6 +91,8 @@ at a sensible `__text`, and skips the second copy of each header. Kext
 
 ## The tools
 
+* `tools/ios1dump.py <ipsw> [--out DIR] [--key HEX]` — the whole pipeline in
+  one command; runs the tools below.
 * `tools/unencrypt_dmg.py <dmg> <key-hex> <out>` — decrypts an `encrcdsa` image.
 * `tools/unpack_udif.py <dmg> <out>` — restores a UDIF image to a flat disk image.
 * `tools/unpack_img.py <img> <out>` — unwraps `8900` + `complzss`.
