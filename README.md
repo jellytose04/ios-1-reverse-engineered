@@ -25,6 +25,10 @@ python tools/ios1dump.py iPhone1,1_1.0_1A543a_Restore.ipsw --out ios1-out \
 `--no-rootfs` stops after the ramdisk. `--seven-zip <path>` names the 7-Zip
 program when it is not on `PATH`. Intermediates stay in `<out>/work`.
 
+Write the command on **one line**. The `\` at the end of a line only works
+in bash and sh. In cmd and PowerShell it is an extra argument, and the
+program stops with `unrecognized arguments: \`.
+
 The program only reads your own file, on your own machine. There is no
 network access in it.
 
