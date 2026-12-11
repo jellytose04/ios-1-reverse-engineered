@@ -59,13 +59,22 @@ def extract_seven(zip_path, image, out_dir):
     """
     os.makedirs(out_dir, exist_ok=True)
     cmd = [zip_path, 'x', '-y', '-o' + out_dir, image]
-    status = subprocess.call(cmd)
+    proc = subprocess.run(cmd, capture_output=True, text=True, errors='replace')
     files = sum(len(names) for _root, _dirs, names in os.walk(out_dir))
-    if status not in (0, 1, 2):
-        print('  7-Zip exit status %d' % status)
     if not files:
         print('  7-Zip wrote no files from %s' % os.path.basename(image))
         return False
+    # Windows cannot make the symbolic links in an iPhone volume without a
+    # special privilege. Those links hold no code, so the run continues.
+    errors = [line for line in proc.stderr.splitlines() if 'ERROR' in line]
+    links = [line for line in errors if 'symbolic link' in line]
+    if links:
+        print('  %d symbolic link(s) skipped: Windows needs a privilege for '
+              'these, and their targets are extracted anyway' % len(links))
+    for line in errors:
+        if line not in links:
+            print('  ' + line)
+    print('  7-Zip wrote %d files' % files)
     return True
 
 
